@@ -2,13 +2,12 @@
 import hashlib
 import itertools
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
 
 root = Path(__file__).resolve().parent
-previous = Path("previous.json")
+previous = Path("version.json")
 old = json.loads(previous.read_text()) if previous.exists() else None
 versions = {}
 inputs = []
@@ -42,14 +41,14 @@ for region, filename, title, minimum in [
         rows = [json.dumps(rule, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
                 for rule in group]
         encoded.extend(sorted(rows) if action == "css-display-none" else rows)
-    data = ("[" + ",".join(encoded) + "]").encode()
+    data = ("[\n" + ",\n".join(encoded) + "\n]\n").encode()
     output.write_bytes(data)
     subprocess.run(["swift", str(root / "validate.swift"), str(output)], check=True)
     assets[region] = dict(count=len(rules), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     print(region, assets[region])
 
 if not old or assets != old["assets"]:
-    manifest = dict(tag=os.getenv("RULE_TAG", "local"), versions=versions, assets=assets)
+    manifest = dict(versions=versions, assets=assets)
     Path("version.json").write_text(json.dumps(manifest, indent=2) + "\n")
 else:
     print("Unchanged")

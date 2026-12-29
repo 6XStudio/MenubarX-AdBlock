@@ -1,9 +1,7 @@
-name: Publish rules
+name: Update monthly rules
 on:
-  push:
-    branches: [main]
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '23 3 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -14,21 +12,10 @@ jobs:
   publish:
     runs-on: macos-15
     timeout-minutes: 20
-    env:
-      RULE_TAG: rules-${{ github.run_id }}-${{ github.run_attempt }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - name: Read previous manifest
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          latest=$(gh release list --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName')
-          if [[ -n "$latest" ]]; then
-            gh release download "$latest" -p version.json -O previous.json
-          fi
+          ref: main
       - name: Convert and compile both lists
         run: |
           fetch() { curl --retry 4 --max-time 120 -fsSL "$1" -o "$2"; }
@@ -38,12 +25,17 @@ jobs:
           fetch https://easylist-downloads.adblockplus.org/easylist.txt base.txt
           fetch https://easylist-downloads.adblockplus.org/easylistchina.txt easylistchina.txt
           python3 build.py
-      - name: Publish verified assets
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit changed rules together
         run: |
-          if [[ -f version.json ]]; then
-            gh release create "$RULE_TAG" global.json china.json version.json --target "$GITHUB_SHA" \
-              --latest --title "WebKit rules $(date -u +%F)" \
-              --notes "Adapted from [EasyList](https://easylist.to/) and [EasyList China](https://github.com/easylist/easylistchina) by their contributors. Converted to native Safari 15 JSON under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)."
+          git add -- global.json china.json version.json
+          if git diff --cached --quiet; then
+            echo "Rules unchanged"
+            exit 0
           fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: 🛡️ 更新 $(date -u +%Y-%m) 广告过滤规则" \
+            -m '需求描述　按月同步 EasyList 和中国补充规则。' \
+            -m '实现思路　转换并通过 WebKit 编译后同步提交规则与校验清单。' \
+            -m '体验路径　MenubarX 检查清单后按系统地区更新规则。'
+          git push origin HEAD:main

@@ -1,12 +1,14 @@
 # MenubarX AdBlock
 
-Daily native WebKit rules for MenubarX. The [latest release](https://github.com/6XStudio/MenubarX-AdBlock/releases/latest) contains:
+Native WebKit rules for MenubarX. Each monthly update is a single commit on [main](https://github.com/6XStudio/MenubarX-AdBlock/commits/main/).
 
-- [global.json](https://github.com/6XStudio/MenubarX-AdBlock/releases/latest/download/global.json) — EasyList
-- [china.json](https://github.com/6XStudio/MenubarX-AdBlock/releases/latest/download/china.json) — EasyList with EasyList China
-- [version.json](https://github.com/6XStudio/MenubarX-AdBlock/releases/latest/download/version.json) — release tag, source versions, counts, sizes and SHA-256 digests
+| File | Contents | Download |
+| --- | --- | --- |
+| [global.json](global.json) | EasyList | [Raw](https://raw.githubusercontent.com/6XStudio/MenubarX-AdBlock/main/global.json) |
+| [china.json](china.json) | EasyList with EasyList China | [Raw](https://raw.githubusercontent.com/6XStudio/MenubarX-AdBlock/main/china.json) |
+| [version.json](version.json) | Source versions, counts, byte sizes and SHA-256 digests | [Raw](https://raw.githubusercontent.com/6XStudio/MenubarX-AdBlock/main/version.json) |
 
-Fetch the manifest first, then use its tag in `releases/download/<tag>/<region>.json`. Verify the digest before installing. Keep the last working list if an update fails.
+Each rule occupies one line. For changes too large for GitHub's web viewer, run `git log -p -- global.json` or `git log -p -- china.json`. Verify downloaded assets against the manifest. Keep the last working list if a download fails or cached versions disagree.
 
 ## Sources and license
 
@@ -14,6 +16,6 @@ The EasyList authors (https://easylist.to/) and [EasyList China contributors](ht
 
 ## Operations
 
-Run **Publish rules** manually or let the daily schedule run. Check Actions if the latest release is stale. GitHub may disable schedules after 60 days of repository inactivity. To roll back, mark a previous verified release as latest and pause the workflow while investigating.
+**Update monthly rules** runs on the first of each month at 03:23 UTC and supports manual runs. It checks rule counts and compiles both lists with WebKit before committing changes. Unchanged results produce no commit. To roll back, revert the affected data commit including its manifest.
 
-On Apple Silicon macOS, use the pinned converter and input filenames from the workflow in a temporary directory. Run `python3 /path/to/build.py` there. An optional previous manifest named `previous.json` enables comparison. Only changed, validated pairs are published.
+On Apple Silicon macOS, copy the current manifest, pinned converter and inputs from the workflow into a temporary directory. Run `python3 /path/to/build.py` there. Review the resulting JSON files together.

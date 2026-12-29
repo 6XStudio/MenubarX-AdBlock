@@ -1,0 +1,18 @@
+{
+  "versions": {
+    "global": "202612291403",
+    "china": "202612291352"
+  },
+  "assets": {
+    "global": {
+      "count": 67925,
+      "bytes": 8280113,
+      "sha256": "c8bbb4fe80a42f0ab2b3455696dac86decb7081c38a978afe6f63957acaaf315"
+    },
+    "china": {
+      "count": 81582,
+      "bytes": 9906495,
+      "sha256": "6324843d259105bcf221238823b5be5222621f2cd75966eb5cb410604ef6239c"
+    }
+  }
+}
