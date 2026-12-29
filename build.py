@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from release import next_manifest
+
 root = Path(__file__).resolve().parent
 previous = Path("version.json")
 old = json.loads(previous.read_text()) if previous.exists() else None
@@ -47,8 +49,8 @@ for region, filename, title, minimum in [
     assets[region] = dict(count=len(rules), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     print(region, assets[region])
 
-if not old or assets != old["assets"]:
-    manifest = dict(versions=versions, assets=assets)
+manifest = next_manifest(old, versions, assets)
+if manifest is not None:
     Path("version.json").write_text(json.dumps(manifest, indent=2) + "\n")
 else:
     print("Unchanged")
