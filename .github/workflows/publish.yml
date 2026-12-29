@@ -34,8 +34,8 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore: 🛡️ 更新 $(date -u +%Y-%m) 广告过滤规则" \
-            -m '需求描述　按月同步 EasyList 和中国补充规则。' \
-            -m '实现思路　转换并通过 WebKit 编译后同步提交规则与校验清单。' \
-            -m '体验路径　MenubarX 检查清单后按系统地区更新规则。'
+          git commit -m "chore: 🛡️ Refresh ad blocking rules for $(date -u +%Y-%m)" \
+            -m 'Sync the monthly EasyList and EasyList China updates.' \
+            -m 'Convert both rule sets, compile them with WebKit, and publish them with the matching manifest.' \
+            -m 'MenubarX checks the manifest and downloads verified rules for its region.'
           git push origin HEAD:main
