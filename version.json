@@ -1,19 +1,19 @@
 {
-  "releaseID": 1,
+  "releaseID": 2,
   "versions": {
-    "global": "202612291652",
-    "china": "202612291652"
+    "global": "202701011111",
+    "china": "202701011111"
   },
   "assets": {
     "global": {
-      "count": 67965,
-      "bytes": 8284282,
-      "sha256": "7efe855ab583beaa9bc31f32c90a3d9b69696e99c73e90192b9d831f70c05c6c"
+      "count": 69009,
+      "bytes": 8392659,
+      "sha256": "6b9886b23206aa510c09cf934917a2de3b39399ffc91c8988327f218e15d7fe7"
     },
     "china": {
-      "count": 81624,
-      "bytes": 9910858,
-      "sha256": "50825dae285f4d65ebca0132bca1a991a6f5cb6963782a88745620eb84801217"
+      "count": 82698,
+      "bytes": 10022205,
+      "sha256": "b11d5b514f5760799abf57cf12f90a53473f7248973055c107fb0b7678930730"
     }
   }
 }
